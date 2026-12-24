@@ -1,35 +1,53 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Michis a la vista</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=overlays-content">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Michis">
 <meta name="theme-color" content="#2f1540"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono.png">
 <style>
 @font-face{font-family:Px;src:url(letra.woff2)}
 :root{--ink:#2f1540;--hot:#e8235b;--sun:#ffcf33;--paper:#fffaf0}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);overscroll-behavior:none}
-body{font:400 22px/1.15 Px,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;position:fixed;inset:0}
-#c,#yo{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;will-change:transform}#c{touch-action:none}#yo{pointer-events:none;width:24px;height:32px}.quien canvas{image-rendering:pixelated}body{touch-action:none;-webkit-touch-callout:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:var(--alto,100%);margin:0;overflow:hidden;background:var(--ink);overscroll-behavior:none}
+body{font:400 22px/1.15 Px,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;position:fixed;left:0;right:0;top:0}
+#c,#yo,#ami{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:pixelated;will-change:transform}#c{touch-action:none}#yo,#ami{pointer-events:none;width:24px;height:32px}#ami{height:24px}.quien canvas{image-rendering:pixelated}body{touch-action:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}h1,p{margin:0}
 .win{background:var(--paper);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 6px var(--hot);padding:13px 16px;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 button{font:400 26px Px,sans-serif;min-height:52px;border:4px solid var(--ink);background:var(--sun);color:var(--ink);box-shadow:inset 0 -6px 0 #e09a1c,inset 0 4px 0 #ffe88f;padding:6px 18px 10px;touch-action:manipulation;cursor:pointer}
 button:active{box-shadow:inset 0 5px 0 #e09a1c;padding-top:12px;padding-bottom:4px}button.r{background:var(--hot);color:#fff;box-shadow:inset 0 -6px 0 #a50f3b,inset 0 4px 0 #ff7a9c}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#hud{position:absolute;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:10px;justify-content:space-between;align-items:center;pointer-events:none}
-#hud b{display:block;font-size:29px;font-weight:400;line-height:1}#hud span{font-size:20px}#hud time{font-size:27px}
-#bar button{flex:1;padding-inline:6px}#cen{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom))}#say div{display:flex;gap:10px;margin-top:10px}#say button{flex:1}#bar{position:absolute;left:10px;right:10px;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:space-between}
-#att{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);background:#2f1540cc;color:#fff;font:12px/20px system-ui,sans-serif;text-align:center;white-space:nowrap}#att a{color:#fff}
-#say{position:absolute;left:10px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom))}
-#ban{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;animation:ban 3.4s steps(24) both;pointer-events:none}#ban b{font-size:38px;font-weight:400;line-height:1;display:block}
-@keyframes ban{0%{transform:translate(-50%,-60px);opacity:0}12%,85%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-60px);opacity:0}}
-#ini{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(48px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));background:linear-gradient(#2f154099,#2f154000 45%,#2f1540cc)}
-#ini h1{font-size:clamp(60px,20vw,104px);font-weight:400;line-height:.8;text-align:center;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink)}
-#ini .win{width:100%;max-width:440px;display:grid;gap:12px;text-align:center}.quien{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quien button{background:#bfe8ff;box-shadow:none;display:grid;justify-items:center;padding:8px}.quien button[aria-pressed=true]{background:var(--sun);outline:4px solid var(--hot);outline-offset:-10px}
-.quien canvas{position:static;width:80px;height:100px}
+/* dos columnas, arriba y abajo: cada cosa empuja a la siguiente, nada se pisa */
+#arriba,#abajo{position:absolute;left:10px;right:10px;display:flex;flex-direction:column;gap:10px;pointer-events:none}#abajo>*{pointer-events:auto}
+#arriba{top:calc(8px + env(safe-area-inset-top))}#abajo{bottom:calc(12px + env(safe-area-inset-bottom));align-items:stretch}
+#hud{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}#hud .win{min-width:0}#hud .win:last-child{flex:none}
+#hud b{display:block;font-size:27px;font-weight:400;line-height:1;overflow-wrap:break-word}#hud span{display:block;font-size:20px;line-height:1.05;margin-top:3px}#hud span:empty{display:none}#hud time{font-size:27px;line-height:1}
+#cen{align-self:center}#bar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;align-items:end}#bar button{padding-inline:4px;white-space:nowrap;font-size:24px}#foto{min-height:72px;font-size:30px!important}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ops button{line-height:1;padding-inline:8px;font-size:24px}.ops .largo{grid-column:1/-1}.ops.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ops.tres button{font-size:clamp(18px,5.6vw,23px);padding-inline:2px}#say .ops{margin-top:12px}
+#ban{align-self:center;max-width:100%;text-align:center;animation:ban 3.4s steps(24) both}#ban b{font-size:34px;font-weight:400;line-height:1;display:block}
+@keyframes ban{0%,100%{opacity:0;transform:translateY(-12px)}12%,85%{opacity:1;transform:none}}
+#ini{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:18px;padding:calc(34px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#2f154099,#2f154000 45%,#2f1540cc)}
+#ini h1{font-size:clamp(54px,19vw,104px);font-weight:400;line-height:.8;text-align:center;color:var(--sun);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;text-shadow:0 7px 0 var(--ink)}
+#ini .win{width:100%;max-width:440px;display:grid;gap:12px;text-align:center;margin-top:auto}.quien{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quien button{background:#bfe8ff;box-shadow:none;display:grid;justify-items:center;padding:8px}.quien button[aria-pressed=true]{background:var(--sun);outline:4px solid var(--hot);outline-offset:-10px}
+.quien canvas{width:80px;height:100px}
+.att{font:12px/1.5 system-ui,sans-serif;text-align:center;color:#fff}.att a{color:inherit}
+/* pantallas completas: cabecera, contenido que se desliza y pie */
+.full{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:#2f1540}
+#arriba,#abajo{z-index:3}#ini{z-index:4}.full{z-index:5}#pan{background:#7fd0c4;z-index:6}#pan header{display:flex;gap:10px;align-items:center;justify-content:space-between}#pan h2{margin:0;font-size:36px;font-weight:400;line-height:.95;min-width:0;overflow-wrap:anywhere}#pan header button{flex:none;font-size:22px;min-height:46px;padding:4px 14px 8px}
+.rueda{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}.rueda>*{flex:none}
+#rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}#rej button{padding:6px;background:var(--paper);box-shadow:none;display:flex;flex-direction:column;align-items:stretch;gap:3px;font-size:20px;line-height:1;min-height:0;justify-content:flex-start}
+.cu{position:relative;display:block;width:100%;aspect-ratio:1;background:repeating-linear-gradient(0deg,var(--f1,#bfe8ff) 0 8px,var(--f2,#aeddf6) 8px 16px)}.cu img,.big img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;object-position:50% 100%;image-rendering:pixelated}.cu.no{background:#2f154033;display:grid;place-items:center;font-size:44px;color:#2f154088}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:center}.nu{display:flex;justify-content:space-between;font-size:18px;color:#7a5a86}.nu b{font-weight:400;color:var(--hot)}
+.big{position:relative;height:min(34vh,260px);border:4px solid var(--ink)}.big img.foto{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;image-rendering:auto}
+.barra{height:18px;border:3px solid var(--ink);background:#d9cfe0}.barra i{display:block;height:100%;background:var(--hot)}.fila{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fotos{display:flex;gap:8px;overflow-x:auto;touch-action:pan-x pan-y}.fotos figure{margin:0;flex:none;width:104px;font-size:17px;line-height:1}.fotos img{display:block;width:104px;height:104px;object-fit:cover;border:3px solid var(--ink);margin-bottom:4px}
+input[type=text]{font:400 28px Px,sans-serif;width:100%;min-height:54px;border:4px solid var(--ink);background:#fff;color:var(--ink);padding:4px 12px;border-radius:0;user-select:text;-webkit-user-select:text;touch-action:auto}
+.marco{position:relative;flex:1;min-height:0;overflow:hidden;border:4px solid var(--ink);background:#1c0c28}.marco video,.marco canvas{position:absolute;inset:0;width:100%;height:100%}.marco video{object-fit:cover}.marco canvas{image-rendering:pixelated}
+#mira{position:absolute;border:4px solid #fff;outline:3px solid var(--hot);transition:all .25s}
+#txt{min-height:92px}#txt i{font-style:normal;visibility:hidden}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos figure{margin:0;text-align:center;min-width:0}.dos img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid var(--ink);display:block;margin-bottom:4px}
+.btn{position:relative;font:400 24px/1 Px,sans-serif;min-height:52px;border:4px solid var(--ink);background:var(--sun);display:grid;place-items:center;text-align:center;padding:6px 8px}.btn input{position:absolute;opacity:0;inset:0}
+button:disabled{filter:grayscale(.8);opacity:.6}
 @media(prefers-reduced-motion:reduce){#ban{animation:none}}
 </style></head><body>
-<canvas id="c" aria-label="Mapa del juego"></canvas><canvas id="yo" width="24" height="32" hidden></canvas>
-<div id="hud" hidden><div class="win"><b id="zona">Buscándote…</b><span id="calle"></span></div><div class="win"><time id="hora"></time></div></div>
-<div id="say" class="win" role="status" hidden></div>
-<div id="bar" hidden><button id="zoom">Lejos</button><button id="mia">Mi casa</button><button id="mus" aria-pressed="true">Música</button></div><button id="cen" class="r" hidden>Volver a mí</button>
-<div id="ini"><h1>Michis<br>a la vista</h1><div class="win"><p>¿Quién sale hoy a buscar gatos?</p><div class="quien"><button id="qa" aria-pressed="false"><canvas width="24" height="30"></canvas>Ella</button><button id="qo" aria-pressed="false"><canvas width="24" height="30"></canvas>Él</button></div><button class="r" id="go">Salir a la calle</button></div></div>
-<div id="att"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
-<script src="mvt.js"></script><script src="mapa.js?5"></script><script src="juego.js?5"></script></body></html>
+<canvas id="c" aria-label="Mapa del juego"></canvas><canvas id="ami" width="24" height="24" hidden></canvas><canvas id="yo" width="24" height="32" hidden></canvas>
+<div id="arriba" hidden><div id="hud"><div class="win"><b id="zona">Buscándote…</b><span id="calle"></span></div><div class="win"><time id="hora"></time></div></div></div>
+<div id="abajo" hidden><button id="cen" class="r" hidden>Volver a mí</button><div id="say" class="win" role="status" hidden></div><div id="bar"><button id="alb">Gatos</button><button id="foto" class="r">¡Gato!</button><button id="men">Menú</button></div></div>
+<div id="pan" class="full" hidden></div><div id="cam" class="full" hidden></div><div id="esc" class="full" hidden></div>
+<div id="ini"><h1>Michis<br>a la vista</h1><div class="win"><p>¿Quién sale hoy a buscar gatos?</p><div class="quien"><button id="qa" aria-pressed="false"><canvas width="24" height="30"></canvas>Ella</button><button id="qo" aria-pressed="false"><canvas width="24" height="30"></canvas>Él</button></div><button class="r" id="go">Salir a la calle</button></div><div class="att" id="att"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div></div>
+<script src="mvt.js"></script><script src="mapa.js?6"></script><script src="juego.js?6"></script><script src="gatos.js?6"></script></body></html>
