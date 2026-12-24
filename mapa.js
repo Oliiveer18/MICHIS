@@ -133,7 +133,8 @@ function trozo(cx,cy,L){const T=TP[L],ox=cx*CH-M,oy=cy*CH-M,mpp=1/(T/2158),ts=[]
   return{c,far,pal,luz:luz.filter((_,i)=>hash(cx*97+(i>>1),cy,4)<.6)}}
 const trozos=new Map();
 function dame(cx,cy,L){const k=L+':'+cx+':'+cy;let t=trozos.get(k);if(t){trozos.delete(k);trozos.set(k,t)}return t}
-function hazlo(cx,cy,L){const t=trozo(cx,cy,L);if(t){trozos.set(L+':'+cx+':'+cy,t);if(trozos.size>48)trozos.delete(trozos.keys().next().value)}return!!t}
+function pon(cx,cy,L,t){trozos.set(L+':'+cx+':'+cy,t);if(trozos.size>90){const k=trozos.keys().next().value;trozos.get(k).c.close?.();trozos.delete(k)}}
+function hazlo(cx,cy,L){const t=trozo(cx,cy,L);if(t)pon(cx,cy,L,t);return!!t}
 const d2=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)};
 function calle(x,y){let m=22/2158,n='';const X=Math.floor(x),Y=Math.floor(y),t=teselas.get(Z+'/'+X+'/'+Y)?.d;if(!t?.nom)return'';const p={x:x-X,y:y-Y};for(const q of t.nom){if(p.x<q.b[0]-m||p.x>q.b[2]+m||p.y<q.b[1]-m||p.y>q.b[3]+m)continue;for(const r of q.g)for(let i=1;i<r.length;i++){const d=d2(p,r[i-1],r[i]);if(d<m){m=d;n=q.n}}}return n}
 /* ---- andar por las calles ---- */
@@ -150,4 +151,4 @@ function casaCerca(x,y){let m=45/U,o={x,y};cerca(x,y,m,(d,a,b)=>{for(const h of 
 function sitios(x,y,m,f){cerca(x,y,m/U,(d,a,b)=>{for(const p of d.poi)if(p.n&&p.t!=='parada'&&Math.hypot(a+p.x-x,b+p.y-y)<m/U)f(p.n,a+p.x,b+p.y,SITIO[p.t].height)})}
 const PESO={town:1.7,village:1.4,suburb:1,quarter:.9,hamlet:.8,neighbourhood:.6};
 function zona(x,y){const a=Math.floor(x/4),b=Math.floor(y/4);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)tesela(12,a+i,b+j);let m=1e9,n='';lugares.forEach(l=>{const r=Math.hypot(l.x-x,l.y-y)*2.158,d=r/PESO[l.c];if(r<5&&d<m){m=d;n=l.n}});return n}
-return{lon2,lat2,enVia,enBarrio,camino,casaCerca,sitios,PALMAS,MICASA,hash,TP,CH,dame,hazlo,calle,zona,lugares,sp,fallo:false}})();
+return{trozo,pon,lon2,lat2,enVia,enBarrio,camino,casaCerca,sitios,PALMAS,MICASA,hash,TP,CH,dame,hazlo,calle,zona,lugares,sp,fallo:false}})();
